@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подборщик формы: to be, do/does/did</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#14161f;--mute:#667;--line:#e3e5ee;--acc:#3a4bff;--accink:#fff;--soft:#e9ebff;--ok:#16a34a;--bad:#dc2626;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--card:#181b25;--ink:#eef0f7;--mute:#9aa0b5;--line:#2a2e3d;--acc:#7b88ff;--accink:#0f1117;--soft:#262c55;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1117;--card:#181b25;--ink:#eef0f7;--mute:#9aa0b5;--line:#2a2e3d;--acc:#7b88ff;--accink:#0f1117;--soft:#262c55;--ok:#4ade80;--bad:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.45;padding:14px}
+main{max-width:680px;margin:0 auto;display:grid;gap:12px}
+h1{font-size:22px;line-height:1.2;margin:6px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);padding:4px;border-radius:14px}
+.tabs button{border:0;background:transparent;border-radius:10px;min-height:44px;font-weight:700;color:var(--mute)}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--ink)}
+.q{margin:0 0 8px;font-weight:700}.q small{font-weight:400;color:var(--mute);margin-left:6px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:14px}
+.seg:last-child{margin-bottom:0}
+.seg button{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:6px 8px;font-weight:500}
+.seg button small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.seg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.seg.w{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
+@media(max-width:420px){.seg.w{grid-template-columns:repeat(2,1fr)}}
+
+.res{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;background:var(--ink);color:var(--bg);border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.tag{margin:0 0 10px;font-size:13px;opacity:.7}
+.sent{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:clamp(20px,6vw,30px);font-weight:700;line-height:1.1}
+.sent span{padding:5px 10px;border-radius:10px}
+.sent .aux{background:var(--acc);color:var(--accink)}
+.sent .verb{box-shadow:inset 0 0 0 2px var(--acc)}
+.sent .subj{background:color-mix(in srgb,var(--bg) 16%,transparent)}
+.sent .rest{opacity:.65;padding-left:0;padding-right:0}
+.sent .blank{background:transparent;box-shadow:inset 0 0 0 2px dashed;border:2px dashed currentColor;min-width:64px;text-align:center}
+.formula{margin:12px 0 0;font-size:14.5px;opacity:.9}
+.more{margin:8px 0 0;font-size:14.5px;opacity:.8}
+.go{margin-top:10px;background:transparent;border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent);color:var(--bg);border-radius:10px;padding:6px 12px;font-size:14px;min-height:36px}
+
+details.card summary{font-weight:700;cursor:pointer;min-height:28px}
+details.card[open] summary{margin-bottom:10px}
+.inp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.inp label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.inp input{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+@media(max-width:480px){.inp{grid-template-columns:1fr}}
+.note{margin:10px 0 0;font-size:13.5px;color:var(--mute)}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.opts button{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:52px;font-weight:700;font-size:17px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.opts button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--bg))}
+.score{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:10px}
+.fb{margin:12px 0 0;font-size:15px}
+.next{margin-top:10px;width:100%;background:var(--acc);color:var(--accink);border:0;border-radius:12px;min-height:48px;font-weight:700}
+
+.ref h2{font-size:18px;margin:0 0 8px}
+.ref table{width:100%;border-collapse:separate;border-spacing:0 6px;table-layout:fixed;font-size:14.5px}
+.ref col.a{width:34%}.ref col.b{width:36%}.ref col.c{width:30%}
+.ref td,.ref th{padding:10px;vertical-align:top;text-align:left;font-weight:400;background:var(--bg)}
+.ref td:first-child{border-radius:12px 0 0 12px}.ref td:last-child{border-radius:0 12px 12px 0}
+.ref th{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px}
+.ref th b{display:block;font-size:15px}.ref th span{font-size:13px;opacity:.8}
+.ref .nm{font-weight:700;display:block}.ref .sm{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.ref td b{font-weight:700}.ref .ex span{display:block}
+.ref tr.on td{background:var(--soft)}.ref tr.on td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
+@media(min-width:560px){.ref table{font-size:15.5px}}
+.tbl div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;margin-bottom:8px}
+.tbl b{font-weight:700}
+ul{margin:0;padding-left:20px}li{margin:4px 0}s{text-decoration-thickness:1.5px}
+
+</style>
+</head>
+<body>
+<main>
+<h1>Какую форму поставить?</h1>
+<div class="tabs" role="tablist"><button role="tab" id="tp" aria-selected="true">Подборщик</button><button role="tab" id="tq" aria-selected="false">Тренировка</button></div>
+
+<div id="pick" style="display:grid;gap:12px">
+  <section class="res" aria-live="polite">
+    <p class="tag" id="tag"></p><div class="sent" id="sent"></div>
+    <p class="formula" id="formula"></p><p class="more" id="why"></p><p class="more" id="alt" hidden></p>
+    <button class="go" id="go">Показать в таблице</button>
+  </section>
+  <section class="card">
+    <p class="q">1. Когда?<small>yesterday, ago, last week?</small></p>
+    <div class="seg" data-g="t"><button data-v="pres" aria-pressed="true">Настоящее</button><button data-v="past" aria-pressed="false">Прошедшее</button></div>
+    <p class="q">2. Что после подлежащего?</p>
+    <div class="seg" data-g="k"><button data-v="state" aria-pressed="true">Состояние<small>какой? кто? где?</small></button><button data-v="act" aria-pressed="false">Действие<small>что делает?</small></button></div>
+    <p class="q">3. Какое предложение?</p>
+    <div class="seg" data-g="m"><button data-v="pos" aria-pressed="true">Утверждение</button><button data-v="neg" aria-pressed="false">Отрицание</button><button data-v="q" aria-pressed="false">Вопрос</button></div>
+    <p class="q">4. Подлежащее</p>
+    <div class="seg w" data-g="p"><button data-v="i" aria-pressed="false">I</button><button data-v="she" aria-pressed="true">he/she/it</button><button data-v="you" aria-pressed="false">you</button><button data-v="they" aria-pressed="false">we/they</button></div>
+  </section>
+  <details class="card"><summary>Свои слова</summary>
+    <div class="inp">
+      <label>Глагол<input id="wv" value="work" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <label>Продолжение<input id="wr" value="here" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <label>Состояние<input id="wa" value="tired" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <p class="note">Окончания -s и -ed подставляются сами, неправильные глаголы из частого списка тоже (go, have, see, make, buy, eat, take, get, come, write…). Двойную согласную (stop → stopped) придётся проверять самому.</p>
+  </details>
+</div>
+
+<section class="card" id="quiz" hidden>
+  <div class="score"><span id="qs">Верно: 0 из 0</span><span id="qst">Серия: 0</span></div>
+  <p class="tag" id="qtag" style="color:var(--mute)"></p>
+  <div class="sent" id="qsent" style="color:var(--ink)"></div>
+  <div class="opts" id="qopts"></div>
+  <p class="fb" id="qfb" hidden></p>
+  <button class="next" id="qnext" hidden>Дальше</button>
+</section>
+
+<section class="card ref"><h2>Таблица</h2>
+<table><colgroup><col class="a"><col class="b"><col class="c"></colgroup><tbody>
+<tr><th colspan="3"><b>1. Состояние</b><span>какой? кто? где? Любое предложение</span></th></tr>
+<tr data-r="tobe"><td><span class="nm">To be</span><span class="sm">Настоящее</span></td><td>I – <b>am</b><br>he/she/it – <b>is</b><br>you/we/they – <b>are</b></td><td class="ex">She <b>is</b> tired.</td></tr>
+<tr data-r="was"><td><span class="nm">Was / were</span><span class="sm">Прошедшее</span></td><td>I/he/she/it – <b>was</b><br>you/we/they – <b>were</b></td><td class="ex">She <b>was</b> tired.</td></tr>
+<tr><th colspan="3"><b>2. Действие: утверждение</b><span>меняется сам глагол</span></th></tr>
+<tr data-r="s"><td><span class="nm">Глагол-s</span><span class="sm">Настоящее, только he/she/it</span></td><td>work<b>s</b>, play<b>s</b><br>-s, -sh, -ch, -x, -o: <b>+es</b><br>согл + y: <b>ies</b> (dries)</td><td class="ex">She work<b>s</b> here.</td></tr>
+<tr data-r="ed"><td><span class="nm">Глагол-ed</span><span class="sm">Прошедшее, правильные</span></td><td>work<b>ed</b><br>на -e: <b>+d</b> (closed)<br>согл + y: <b>ied</b> (studied)</td><td class="ex">She work<b>ed</b> here.</td></tr>
+<tr data-r="irr"><td><span class="nm">Неправильный глагол</span><span class="sm">Прошедшее, вместо -ed</span></td><td>go – <b>went</b><br>see – <b>saw</b><br>make – <b>made</b></td><td class="ex">She <b>went</b> home.</td></tr>
+<tr data-r="have"><td><span class="nm">Have / has / had</span><span class="sm">«иметь», оба времени</span></td><td>I/you/we/they – <b>have</b><br>he/she/it – <b>has</b><br>прошедшее – <b>had</b></td><td class="ex">She <b>has</b> a car.</td></tr>
+<tr><th colspan="3"><b>3. Действие: вопрос и отрицание</b><span>глагол без окончаний</span></th></tr>
+<tr data-r="do"><td><span class="nm">Do / does</span><span class="sm">Настоящее</span></td><td>I/you/we/they – <b>do</b><br>he/she/it – <b>does</b></td><td class="ex"><span>She <b>does not</b> work.</span><span><b>Does</b> she work?</span></td></tr>
+<tr data-r="did"><td><span class="nm">Did</span><span class="sm">Прошедшее</span></td><td>Всегда – <b>did</b></td><td class="ex"><span>She <b>did not</b> work.</span><span><b>Did</b> she work?</span></td></tr>
+</tbody></table></section>
+
+<details class="card"><summary>Три запрета</summary><ul>
+<li>Два глагола подряд: <s>is live</s>, <s>was cook</s>, <s>are understand</s>.</li>
+<li>-s или -ed после do / does / did: <s>does works</s>, <s>did worked</s>.</li>
+<li>Did в настоящем и do / does в прошедшем.</li></ul></details>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var IRR={go:'went',have:'had',see:'saw',make:'made',buy:'bought',eat:'ate',do:'did',take:'took',get:'got',come:'came',write:'wrote',read:'read',drink:'drank',give:'gave',run:'ran',sleep:'slept',speak:'spoke',know:'knew'};
+var SUBJ={i:'I',she:'She',you:'You',they:'They'};
+var st={t:'pres',k:'state',m:'pos',p:'she'};
+function cap(s){return s[0].toUpperCase()+s.slice(1)}
+function low(p){return p==='i'?'I':SUBJ[p].toLowerCase()}
+function third(v){if(v==='have')return'has';if(/(s|sh|ch|x|z|o)$/.test(v))return v+'es';if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ies';return v+'s'}
+function past(v){if(IRR[v])return IRR[v];if(/e$/.test(v))return v+'d';if(/[^aeiou]y$/.test(v))return v.slice(0,-1)+'ied';return v+'ed'}
+function W(){return{v:($('wv').value.trim().toLowerCase()||'work'),r:($('wr').value.trim().toLowerCase()||'here'),a:($('wa').value.trim().toLowerCase()||'tired')}}
+function be(s){var p=s.p;if(s.t==='pres')return p==='i'?'am':p==='she'?'is':'are';return(p==='i'||p==='she')?'was':'were'}
+function build(s,w){
+  var p=s.p,m=s.m,pa=s.t==='past',S={x:SUBJ[p],c:'subj'},P,f,why,alt=null,tag,row,cue=pa?'yesterday':(s.k==='state'?'now':'every day');
+  var who=p==='i'?'I':p==='she'?'he/she/it':p==='you'?'you':'we/they';
+  if(s.k==='state'){
+    var b=be(s),R={x:w.a+' '+cue,c:'rest'};row=pa?'was':'tobe';tag=(pa?'Was / were':'To be')+' · состояние';
+    if(m==='pos'){P=[S,{x:b,c:'aux'},R];f='Подлежащее + '+b+' + слово'}
+    else if(m==='neg'){P=[S,{x:b+' not',c:'aux'},R];f='Подлежащее + '+b+' not + слово'}
+    else{P=[{x:cap(b),c:'aux'},{x:low(p),c:'subj'},R];f=cap(b)+' + подлежащее + слово'}
+    why=who+' → '+b+'. '+(m==='pos'?'Do / does / did не нужны.':m==='neg'?'Просто добавляем not. Do / does / did не нужны.':'To be идёт в начало. Do / does / did не нужны.');
+  }else{
+    var V={c:'verb'},H={x:w.r+' '+cue,c:'rest'};
+    if(m==='pos'){
+      if(!pa){V.x=p==='she'?third(w.v):w.v;row=w.v==='have'?'have':'s';f='Подлежащее + глагол'+(p==='she'?'-s':'');why=p==='she'?'Для he/she/it к глаголу добавляем -s. Вспомогательное слово не нужно.':'Для I/you/we/they глагол не меняется. Вспомогательное слово не нужно.';tag='Глагол-s · действие'}
+      else{V.x=past(w.v);row=w.v==='have'?'have':IRR[w.v]?'irr':'ed';f='Подлежащее + глагол-ed или неправильная форма';why=(IRR[w.v]?w.v+' — неправильный глагол: '+V.x+'. ':'Правильный глагол: +ed. ')+'Для всех подлежащих одинаково, вспомогательное слово не нужно.';tag=(IRR[w.v]?'Неправильный глагол':'Глагол-ed')+' · действие'}
+      P=[S,V,H];
+    }else{
+      var a=pa?'did':(p==='she'?'does':'do');row=pa?'did':'do';tag=(pa?'Did':'Do / does')+' · действие';V.x=w.v;
+      if(m==='neg'){P=[S,{x:a+' not',c:'aux'},V,H];f='Подлежащее + '+a+' not + глагол без окончания'}
+      else{P=[{x:cap(a),c:'aux'},{x:low(p),c:'subj'},V,H];f=cap(a)+' + подлежащее + глагол без окончания'}
+      why=(pa?'Прошедшее: did для всех.':(p==='she'?'he/she/it → does.':'I/you/we/they → do.'))+' Глагол возвращается в начальную форму: без -s и без -ed.';
+    }
+  }
+  return{P:P,f:f,why:why,alt:alt,tag:tag,row:row,end:m==='q'?'?':'.'};
+}
+function chips(el,r,blank){el.innerHTML='';r.P.forEach(function(x,i){var e=document.createElement('span');e.className=i===blank?'blank':x.c;e.textContent=i===blank?'___':x.x+(i===r.P.length-1?r.end:'');if(i===blank&&i===r.P.length-1)e.textContent='___'+r.end;el.appendChild(e)})}
+function render(){
+  var r=build(st,W());chips($('sent'),r);$('tag').textContent=r.tag;$('formula').textContent='Формула: '+r.f;$('why').textContent=r.why;
+  var a=$('alt');if(st.m==='pos'&&st.k==='act'&&st.t==='past'&&!IRR[W().v]){a.hidden=false;a.textContent='Неправильные глаголы меняются иначе: go → went, see → saw.'}else if(st.k==='act'&&st.m!=='pos'){a.hidden=false;a.textContent='С have так же: '+(st.m==='neg'?r.P[0].x+' '+r.P[1].x+' have a car.':r.P[0].x+' '+r.P[1].x+' have a car?')}else a.hidden=true;
+  document.querySelectorAll('.ref tr').forEach(function(t){t.classList.toggle('on',t.dataset.r===r.row)});
+  window._row=r.row;
+}
+document.querySelectorAll('.seg').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st[g.dataset.g]=b.dataset.v;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()})});
+['wv','wr','wa'].forEach(function(i){$(i).addEventListener('input',render)});
+$('go').addEventListener('click',function(){var t=document.querySelector('.ref tr[data-r="'+window._row+'"]');if(t)t.scrollIntoView({behavior:'smooth',block:'center'})});
+
+/* тренировка */
+var Q=null,sc={ok:0,n:0,streak:0};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function newQ(){
+  var s={t:pick(['pres','past']),k:pick(['state','act']),m:pick(['pos','neg','q']),p:pick(['i','she','you','they'])},w=W(),r=build(s,w),idx=-1;
+  r.P.forEach(function(x,i){if(idx<0&&x.c==='aux')idx=i});if(idx<0)r.P.forEach(function(x,i){if(x.c==='verb')idx=i});
+  var ans=r.P[idx].x,mk=function(x){return s.m==='neg'?x+' not':s.m==='q'?cap(x):x},pool;
+  if(s.k==='state')pool=['am','is','are','was','were','do','does','did'].map(mk);
+  else if(s.m==='pos')pool=[w.v,third(w.v),past(w.v),'is '+w.v];
+  else pool=['do','does','did','is','are','was'].map(mk);
+  var d=shuffle(pool.filter(function(x,i){return x!==ans&&pool.indexOf(x)===i}));
+  Q={s:s,r:r,idx:idx,ans:ans,opts:shuffle([ans].concat(d.slice(0,3))),done:false};
+  chips($('qsent'),r,idx);
+  $('qtag').textContent='Подлежащее: '+(s.p==='she'?'he/she/it':s.p==='they'?'we/they':s.p)+' · '+(s.m==='pos'?'утверждение':s.m==='neg'?'отрицание':'вопрос');
+  $('qopts').innerHTML='';Q.opts.forEach(function(o){var b=document.createElement('button');b.textContent=o;b.onclick=function(){answer(b,o)};$('qopts').appendChild(b)});
+  $('qfb').hidden=true;$('qnext').hidden=true;
+}
+function answer(b,o){
+  if(Q.done)return;Q.done=true;sc.n++;var okk=o===Q.ans;
+  if(okk){sc.ok++;sc.streak++}else sc.streak=0;
+  document.querySelectorAll('#qopts button').forEach(function(x){if(x.textContent===Q.ans)x.classList.add('ok');else if(x===b)x.classList.add('bad');x.disabled=true});
+  chips($('qsent'),Q.r);
+  $('qfb').hidden=false;$('qfb').textContent=(okk?'Верно. ':'Нет, правильно: '+Q.ans+'. ')+Q.r.why;
+  $('qs').textContent='Верно: '+sc.ok+' из '+sc.n;$('qst').textContent='Серия: '+sc.streak;$('qnext').hidden=false;
+}
+$('qnext').addEventListener('click',newQ);
+function tab(q){$('pick').style.display=q?'none':'grid';$('quiz').hidden=!q;$('tp').setAttribute('aria-selected',!q);$('tq').setAttribute('aria-selected',q);if(q&&!Q)newQ()}
+$('tp').onclick=function(){tab(false)};$('tq').onclick=function(){tab(true)};
+render();
+</script>
+</body>
+</html>
